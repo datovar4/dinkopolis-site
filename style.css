@@ -1,0 +1,107 @@
+/* dinkopolis.com. The colors are the icon's: a golden evening, a pickleball, and the plum of the tallest roof. */
+@font-face { font-family: Nunito; src: url(fonts/nunito.woff2) format('woff2'); font-weight: 400 1000; font-display: swap }
+:root {
+  color-scheme: light;
+  --plum: #2d1440; --plum-soft: #5b4470; --gold: #ffd596; --peach: #f7a873; --coral: #e8553a;
+  --ball: #dcee2c; --day: #bfe6fb; --court: #0f559e; --night: #17133a; --white: #fff;
+}
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-behavior: smooth }
+body { margin: 0; background: var(--white); color: var(--plum); font: 500 18px/1.55 Nunito, ui-rounded, "SF Pro Rounded", system-ui, sans-serif; overflow-x: clip }
+h1, h2, h3 { font-weight: 1000; line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: -.015em }
+h1 { font-size: clamp(2.6rem, 6.4vw, 5rem) }
+h2 { font-size: clamp(1.9rem, 4vw, 3.1rem) }
+h3 { font-size: 1.3rem; line-height: 1.2 }
+p { margin: 0; text-wrap: pretty }
+a { color: inherit }
+img, video, svg { display: block; max-width: 100% }
+img, video { height: auto }
+:focus-visible { outline: 4px solid var(--plum); outline-offset: 3px; border-radius: 8px }
+.skip { position: absolute; left: -999px } .skip:focus { left: 16px; top: 12px; z-index: 9; background: #fff; padding: 10px 14px; border-radius: 12px }
+.band { padding: clamp(56px, 8vw, 112px) max(5vw, 18px) }
+.wide { max-width: 1180px; margin: 0 auto }
+.lead { font-size: clamp(1.1rem, 1.6vw, 1.3rem); max-width: 34em; margin-top: 16px }
+
+/* Top */
+header { position: absolute; inset: 0 0 auto; z-index: 2; padding: 20px max(5vw, 18px) }
+header .wide, footer .wide { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px }
+.name { font-weight: 1000; font-size: 1.5rem; letter-spacing: -.02em; text-decoration: none; margin-right: auto }
+nav { display: flex; flex-wrap: wrap; gap: 4px 22px }
+nav a { font-weight: 800; text-decoration: none; padding: 10px 0 } nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px }
+.sky { position: relative; overflow: clip; background: linear-gradient(#ffdca6, var(--peach) 58%, var(--coral)) }
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 24px 48px; min-height: min(calc(100svh - 120px), 760px) }
+.sky > .band { position: relative; z-index: 1; padding-top: 88px; padding-bottom: 56px }
+.hero img { width: 100%; max-width: 600px; margin: 0 auto }
+.cloud { position: absolute; z-index: 0; opacity: .92 }
+.c1 { width: 30vw; max-width: 420px; left: 34%; top: 9% } .c2 { width: 22vw; max-width: 300px; right: -5%; top: 34% } .c3 { width: 20vw; max-width: 260px; left: -6%; bottom: 7% }
+.do { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 30px }
+.button { display: inline-block; background: var(--ball); color: var(--plum); font: 900 1.1rem/1.2 Nunito, ui-rounded, system-ui, sans-serif; text-decoration: none; padding: 17px 26px; border: 0; border-radius: 18px; box-shadow: 0 5px 0 #a3b40f; cursor: pointer; transition: transform .08s, box-shadow .08s }
+.button:hover { background: #e6f64a } .button:active { transform: translateY(4px); box-shadow: 0 1px 0 #a3b40f }
+.when { font-weight: 800 }
+
+/* The four shots, on a court */
+.court { background: var(--court); color: #fff }
+.court :focus-visible, .tour :focus-visible, footer :focus-visible { outline-color: var(--ball) }
+.court svg { width: 100%; margin-top: 28px; overflow: visible }
+.shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 22px }
+.shots button { font: 900 1.15rem/1 Nunito, ui-rounded, system-ui, sans-serif; color: #fff; padding: 18px 8px; border: 4px solid transparent; border-radius: 20px; cursor: pointer; box-shadow: 0 5px 0 rgb(0 0 0 / .28) }
+[data-shot=drop] { background: #2f86f0 } [data-shot=lob] { background: #8a45d6 } [data-shot=dink] { background: #14853f } [data-shot=drive] { background: #dc3420 }
+.shots button[aria-pressed=true] { border-color: #fff }
+.advice { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 8px 40px; margin-top: 28px; min-height: 6.4em; align-items: start }
+.advice b { font-weight: 1000; font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.1 }
+
+/* The clip */
+.pair { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 40px 80px; align-items: center }
+.phone { border: 10px solid var(--plum); border-radius: 44px; overflow: hidden; background: var(--plum); box-shadow: 0 24px 50px -18px rgb(45 20 64 / .55) }
+.phone img, .phone video { width: 100% }
+.pair .phone { position: relative }
+#film-button { position: absolute; right: 14px; top: 14px; min-height: 44px; padding: 8px 18px; border: 0; border-radius: 14px; background: rgb(45 20 64 / .82); color: #fff; font: 800 1rem/1 Nunito, ui-rounded, system-ui, sans-serif; cursor: pointer }
+.gold { background: var(--gold) }
+.facts { list-style: none; margin: 34px 0 0; padding: 0; display: grid; gap: 20px }
+.facts b { display: block; font-weight: 1000; font-size: 1.2rem }
+
+/* The five gyms */
+.day { background: var(--day) }
+.gyms { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 26px 20px }
+.gyms li { grid-column: span 2 } .gyms li:nth-child(-n+2) { grid-column: span 3 }
+.gyms img { width: 100%; aspect-ratio: 1.5; object-fit: cover; border-radius: 26px } .gyms li:nth-child(-n+2) img { aspect-ratio: 1.75 }
+.gyms h3 { margin-top: 14px }
+
+/* The tour */
+.tour { --edge: max(5vw, 18px, (100vw - 1180px) / 2); background: var(--night); color: #fff; padding-left: 0; padding-right: 0 }
+.tour .wide { max-width: none; padding: 0 var(--edge) }
+.pros { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x proximity; margin: 36px 0 0; padding: 4px var(--edge) 18px; scroll-padding-left: var(--edge); list-style: none; scrollbar-color: #6d63b8 transparent }
+.pros li { flex: 0 0 232px; scroll-snap-align: start }
+.pros img { width: 232px; aspect-ratio: .78; object-fit: cover; border-radius: 24px }
+.pros h3 { margin-top: 14px } .pros .known { color: var(--ball); font-weight: 800 } .pros q { display: block; margin-top: 6px; font-size: 1rem; line-height: 1.4; color: #d8d3f3 }
+
+/* People */
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 40px; margin-top: 44px }
+.three figure { margin: 0 } .three .phone { max-width: 300px; border-width: 8px; border-radius: 36px }
+.three h3 { margin-top: 20px } .three figcaption p { margin-top: 6px }
+
+.lime { background: var(--ball) } .lime .button { background: var(--plum); color: #fff; box-shadow: 0 5px 0 #0f0418 } .lime .button:hover { background: #41205a }
+.steps { margin: 36px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px } .steps h3 { margin-bottom: 6px }
+
+/* Reading pages */
+.page { padding-top: 130px; padding-bottom: clamp(40px, 6vw, 72px) }
+.text > * { max-width: 44rem } .text h2 { font-size: 1.6rem; margin: 48px 0 10px } .text h2:first-child { margin-top: 0 } .text p + p, .text ul { margin-top: 12px } .text ul { padding-left: 1.2em } .text li { margin: 6px 0 }
+.notice { background: #ffe9a8; border-radius: 20px; padding: 18px 22px; font-weight: 700; margin-bottom: 40px }
+details { border-bottom: 3px solid #eadff0; padding: 4px 0 } summary { font-weight: 900; font-size: 1.2rem; padding: 14px 0; cursor: pointer } details p { padding-bottom: 18px }
+
+footer { background: var(--plum); color: #fff; padding: 44px max(5vw, 18px) 52px } footer p { flex-basis: 100%; color: #d5c6e2; font-size: 1rem; margin-top: 14px; max-width: 46em }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0 } .sky > .band { padding-top: 116px; padding-bottom: 36px } .hero img { max-width: min(78vw, 420px) }
+  .c1 { display: none } .c2 { top: 62%; right: -14%; width: 38vw } .c3 { bottom: 26%; width: 36vw; left: -12% }
+  .pair { grid-template-columns: minmax(0, 1fr) } .pair .phone { max-width: 320px; margin: 0 auto }
+  .gyms li, .gyms li:nth-child(-n+2) { grid-column: span 3 } .gyms li:last-child { grid-column: span 6 }
+  .gyms img, .gyms li:nth-child(-n+2) img { aspect-ratio: 1.35 } .gyms li:last-child img { aspect-ratio: 1.9 }
+  .advice { grid-template-columns: minmax(0, 1fr) } .steps { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 640px) {
+  .three { grid-template-columns: minmax(0, 1fr) } .three figure { display: grid; justify-items: center; text-align: center }
+  .shots button { font-size: 1rem; padding: 16px 2px; border-radius: 16px } .shots { gap: 8px } .steps { grid-template-columns: minmax(0, 1fr) }
+  .court svg { width: calc(100% + 36px); max-width: none; margin-left: -18px } .court text { font-size: 25px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .button { transition: none } }
