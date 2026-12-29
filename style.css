@@ -113,6 +113,8 @@ footer { background: var(--plum); color: #fff; padding: 44px max(5vw, 18px) 52px
 .peach { background: linear-gradient(#ffdca6, #f9b57f) } .lilac { background: #e2cdf7 } .mint { background: #bdeccb }
 .try { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; margin-top: 40px; padding: 24px 28px; border-radius: 28px; background: rgb(0 0 0 / .2) } .try p { max-width: 34em; margin-top: 4px }
 .small { font-size: 1rem; margin-top: 18px; max-width: 32em }
+.start { position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%); white-space: nowrap; display: flex; align-items: center; gap: 10px; font: 900 1.2rem/1 Nunito, ui-rounded, system-ui, sans-serif; color: var(--plum); background: var(--ball); border: 0; border-radius: 999px; padding: 18px 28px 18px 24px; box-shadow: 0 6px 0 #93a50c, 0 18px 40px rgb(0 0 0 / .4); cursor: pointer } .start[hidden] { display: none } .start:hover { background: #e6f554 }
+.night .phone { border-color: #3a3270 }
 .pair-text { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px 80px; align-items: center } .pair-text .facts { margin: 0 }
 
 /* The town */

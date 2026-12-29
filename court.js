@@ -39,6 +39,14 @@
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !frame) frame = requestAnimationFrame(step); }).observe($('side'));
   show('drop');
 
+  // The trailer has sound, so it only starts when asked.
+  const trailer = $('trailer-film');
+  const start = $('trailer-button');
+  trailer.controls = false;
+  start.hidden = false;
+  start.addEventListener('click', () => { start.hidden = true; trailer.controls = true; trailer.focus({ preventScroll: true }); trailer.play().catch(() => {}); });
+  trailer.addEventListener('ended', () => { trailer.controls = false; trailer.load(); start.hidden = false; });
+
   // The clip plays while it's on the screen, unless you'd rather things kept still.
   const film = $('film');
   const button = $('film-button');

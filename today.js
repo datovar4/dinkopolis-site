@@ -133,6 +133,7 @@
   const start = async () => {
     const m = /^#(20\d\d-[01]\d-[0-3]\d)-([012]{5})$/.exec(location.hash); friend = null; day = today; at = 0; marks = [];
     if (m && m[1] <= today) { friend = { marks: [...m[2]].map(Number) }; day = m[1]; }
+    if (friend) { $('open').href = `dinkopolis://five/${day}/${m[2]}`; $('open').hidden = !/iPhone|iPad|Macintosh.*Mobile/.test(navigator.userAgent); }
     $('over').hidden = true; $('play').hidden = false; $('intro').hidden = false; $('title').textContent = friend && day !== today ? 'Your friend’s five' : 'Today’s Point'; $('dare').hidden = !friend;
     try { const file = await (await fetch(`/points/${day.slice(0, 7)}.json`)).json(); words = file.words; balls = file.days[+day.slice(8) - 1]; if (!balls) throw 0; }
     catch { $('play').hidden = true; $('trouble').hidden = false; return; }
