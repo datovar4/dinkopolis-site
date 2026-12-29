@@ -16,12 +16,13 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
-<div class="sky"><header><div class="wide"><a class="name" href="/">Dinkopolis</a><nav aria-label="Site"><a href="/gyms.html">For gyms</a><a href="/support.html">Support</a></nav></div></header>
+<div class="sky"><header><div class="wide"><a class="name" href="/">Dinkopolis</a><nav aria-label="Site"><a href="/today.html">Today’s Point</a><a href="/strategy.html">Strategy</a><a href="/gyms.html">Gyms</a><a href="/support.html">Support</a></nav></div></header>
 <div class="band"><div class="wide hero">
   <div>
     <h1>Become a Legend in Dinkopolis</h1>
     <p class="lead">An adventure set in a town that lives for pickleball. Beat five gyms, build a squad, turn pro, and learn strategy you can take to a real court.</p>
-    <div class="do"><a class="button" href="#point">Watch a point</a><span class="when">Coming to iPhone and iPad. Free to play.</span></div>
+    <div class="do"><a class="button" href="#early">Try it early</a><a class="then" href="/today.html">Play Today’s Point</a></div>
+    <p class="when">Coming to iPhone and iPad. Free to play.</p>
   </div>
   <picture><source srcset="/img/town.avif" type="image/avif"><img src="/img/town.png" width="1088" height="1360" alt="A little golden-hour town of towers, houses and trees, built on top of a giant yellow pickleball" fetchpriority="high"></picture>
 </div></div>
@@ -40,6 +41,7 @@
 <g id="ball" transform="translate(344 166)"><circle r="12" fill="#dcee2c" stroke="#93a50c" stroke-width="2"/><g fill="#7f8f0a"><circle cx="-4" cy="-5" r="2.2"/><circle cx="5" cy="-3" r="2.2"/><circle cx="0" cy="3" r="2.2"/><circle cx="-6" cy="4" r="1.8"/><circle cx="6" cy="6" r="1.8"/></g></g></svg>
   <div class="shots" role="group" aria-label="Pick a shot"><button id="b-drop" data-shot="drop" aria-pressed="true">Drop</button><button id="b-lob" data-shot="lob" aria-pressed="false">Lob</button><button id="b-dink" data-shot="dink" aria-pressed="false">Dink</button><button id="b-drive" data-shot="drive" aria-pressed="false">Drive</button></div>
   <div class="advice" aria-live="polite"><b id="shot-title">Short, from the back</b><p id="shot-text">You’re stuck at the baseline and they’re already at the net. A ball that dies in the kitchen can’t be attacked, and it buys you the time to walk up.</p></div>
+  <div class="try"><div><h3>Now with somebody across the net</h3><p>Five rallies, stopped just before you hit. The same five for everyone, every day.</p></div><a class="button" href="/today.html">Play Today’s Point</a></div>
 </div></section>
 <section class="band gold" id="point"><div class="wide pair">
   <div class="phone"><video id="film" src="/media/point.mp4" poster="/img/point.jpg" width="540" height="960" muted loop playsinline preload="metadata" controls aria-label="A rally from the game: eleven shots, ending at the net"></video><button id="film-button" type="button" hidden>Play</button></div>
@@ -51,6 +53,18 @@
   <h2>Five gyms, and no two courts alike</h2>
   <p class="lead">Walk the town, meet the regulars, and earn a badge from each. The floor, the ball and the wind all change how you have to play.</p>
   <ul class="gyms"><li><img src="/img/gym_flame.jpg" width="640" height="474" loading="lazy" alt=""><h3>Ember Lodge</h3><p>Painted concrete, and a fire in the hearth. Everybody starts here.</p></li><li><img src="/img/gym_bolt.jpg" width="640" height="474" loading="lazy" alt=""><h3>Thunder Barn</h3><p>Old hardwood under the hay. The ball stays low and skids.</p></li><li><img src="/img/gym_heart.jpg" width="640" height="474" loading="lazy" alt=""><h3>Big Heart Fieldhouse</h3><p>There’s sand in the paint. It grabs the ball and slows it down.</p></li><li><img src="/img/gym_star.jpg" width="640" height="474" loading="lazy" alt=""><h3>Starlight Rally Hall</h3><p>Smooth, fast and out in the wind.</p></li><li><img src="/img/gym_crown.jpg" width="640" height="474" loading="lazy" alt=""><h3>Crown Court Palace</h3><p>A cushioned court, and a champion who hasn’t lost in a while.</p></li></ul>
+</div></section>
+<section class="band"><div class="wide">
+  <h2>There’s a whole town in between</h2>
+  <p class="lead">It starts with a letter, an old paddle, and a house that’s been shut for thirty years. Eat at The Kitchen, get some sleep, and see who’s out for a game.</p>
+  <ul class="life">
+    <li><img src="/img/life_morning.jpg" width="760" height="718" loading="lazy" alt=""><h3>A story to follow</h3><p>Everybody here knows who the best player on the island was. Nobody will tell you what happened.</p></li>
+    <li><img src="/img/life_gym.jpg" width="760" height="718" loading="lazy" alt=""><h3>Gyms full of people</h3><p>Check in at the desk, read the rankings, and put your paddle in the line for a court.</p></li>
+    <li><img src="/img/life_store.jpg" width="760" height="718" loading="lazy" alt=""><h3>Nuts &amp; Volleys</h3><p>Sofas, rugs, paint, and a builder who’ll make the house bigger when you can pay for it.</p></li>
+    <li><img src="/img/life_yard.jpg" width="760" height="718" loading="lazy" alt=""><h3>A court out back</h3><p>Keep building, and one day you won’t have to leave home to play.</p></li>
+    <li><img src="/img/life_pier.jpg" width="760" height="718" loading="lazy" alt=""><h3>Lost balls</h3><p>They all end up in the water sooner or later. Fish them out, and put the odd ones in a case.</p></li>
+    <li><img src="/img/life_giant.jpg" width="760" height="718" loading="lazy" alt=""><h3>Silly matches</h3><p>A giant ball, a tiny court, moon bounces. Some days nobody feels like being serious.</p></li>
+  </ul>
 </div></section>
 <section class="band tour"><div class="wide">
   <h2>Then the tour comes calling</h2>
@@ -65,13 +79,20 @@
     <figure><div class="phone"><img src="/img/screen_friends.jpg" width="640" height="1391" loading="lazy" alt="The friends page, with a link to send and a request to answer"></div><figcaption><h3>Bring your friends</h3><p>When you’re in the same room, play each other live. Friends lists open later, with the real gyms.</p></figcaption></figure>
   </div>
 </div></section>
+<section class="band peach" id="early"><div class="wide pair-text">
+  <div><h2>Try it early</h2>
+    <p class="lead">Send us an email and we’ll send you an invite. It comes through TestFlight, Apple’s free app for trying things before they’re finished.</p>
+    <div class="do"><a class="button" href="mailto:hello@dinkopolis.com?subject=Try%20Dinkopolis%20early&amp;body=Hi%21%20I%E2%80%99d%20like%20to%20try%20Dinkopolis%20early.%0A%0AI%20have%20an%20iPhone%20%2F%20iPad%20%28delete%20one%29.%0AI%E2%80%99ve%20been%20playing%20pickleball%20for%3A%20">Ask for an invite</a></div>
+    <p class="small">The button starts an email to <a href="mailto:hello@dinkopolis.com">hello@dinkopolis.com</a>. If nothing opens, write to us there.</p></div>
+  <ul class="facts"><li><b>What you need</b>An iPhone or iPad with iOS 17 or later.</li><li><b>When it comes</b>We let people in a few at a time, so it can take a while.</li><li><b>What we do with your address</b>We use it to invite you and to answer you. That’s all.</li><li><b>Under 18?</b>Ask a parent or guardian to write to us for you.</li></ul>
+</div></section>
 <section class="band lime"><div class="wide">
   <h2>Run a real gym? Part of this is for you.</h2>
   <p class="lead">Ladders, event nights, scores and waivers for your own members, in the game they’re already playing. It isn’t open yet. Real gyms will join one town at a time, and only when they say yes.</p>
   <div class="do"><a class="button" href="/gyms.html">See how it works</a></div>
 </div></section>
 </main>
-<footer><div class="wide"><a class="name" href="/">Dinkopolis</a><nav aria-label="More"><a href="/gyms.html">For gyms</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="mailto:hello@dinkopolis.com">hello@dinkopolis.com</a></nav>
+<footer><div class="wide"><a class="name" href="/">Dinkopolis</a><nav aria-label="More"><a href="/today.html">Today’s Point</a><a href="/strategy.html">Strategy</a><a href="/#early">Try it early</a><a href="/gyms.html">For gyms</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="mailto:hello@dinkopolis.com">hello@dinkopolis.com</a></nav>
 <p>Dinkopolis is an independent game. It has nothing to do with any league, tour or paddle brand, and the gyms, players and pros you meet in it are made up.</p></div></footer>
 <script src="/court.js"></script>
 </body>

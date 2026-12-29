@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today’s Point: what would you play? | Dinkopolis</title>
+<meta name="description" content="Five pickleball rallies, frozen at the moment you have to choose. The same five for everyone, every day.">
+<link rel="canonical" href="https://dinkopolis.com/today.html">
+<meta property="og:title" content="Today’s Point: what would you play? | Dinkopolis"><meta property="og:description" content="Five pickleball rallies, frozen at the moment you have to choose. The same five for everyone, every day."><meta property="og:type" content="website"><meta property="og:url" content="https://dinkopolis.com/today.html"><meta property="og:image" content="https://dinkopolis.com/img/card.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffdca6">
+<link rel="icon" href="/img/icon_64.png"><link rel="apple-touch-icon" href="/img/icon_180.png">
+<link rel="preload" href="/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="on-dark"><div class="wide"><a class="name" href="/">Dinkopolis</a><nav aria-label="Site"><a href="/today.html">Today’s Point</a><a href="/strategy.html">Strategy</a><a href="/gyms.html">Gyms</a><a href="/support.html">Support</a></nav></div></header>
+<main id="main">
+<section class="band page court today"><div class="wide">
+  <h1 id="title">Today’s Point</h1>
+  <p class="lead" id="intro">Five balls, the same five for everyone. You’re in green. Pick a spot and a shot.</p>
+  <p class="dare" id="dare" hidden>A friend sent you their five. See if you can beat them.</p>
+  <div class="quiz" id="play">
+    <svg id="court" viewBox="0 6 400 324" role="img" aria-label="The court, seen from behind you"></svg>
+    <div class="ask">
+      <div class="so-far"><b id="count" tabindex="-1">Ball 1 of 5</b><div id="marks"></div></div>
+      <p class="say" id="say">Getting the first ball ready…</p>
+      <p class="height"><span class="light" id="light"></span><span id="height"></span></p>
+      <div id="choose" hidden>
+        <div class="aims" id="aims" role="group" aria-label="Where would you send it?"><button type="button" data-side="0" aria-pressed="false">Left</button><button type="button" data-side="1" aria-pressed="false">Middle</button><button type="button" data-side="2" aria-pressed="false">Right</button></div>
+        <div class="shots three-shots" id="shots" role="group" aria-label="Which shot?"><button type="button" id="soft" data-shot="dink" aria-pressed="false">Dink</button><button type="button" data-shot="drive" aria-pressed="false">Drive</button><button type="button" data-shot="lob" aria-pressed="false">Lob</button></div>
+      </div>
+      <div id="verdict" hidden><div class="words" id="words" aria-live="polite"></div><button type="button" class="button" id="on">Next ball</button></div>
+    </div>
+  </div>
+  <div class="over" id="over" hidden>
+    <div id="result" tabindex="-1"></div>
+    <div class="do"><button type="button" class="button" id="send">Send to a friend</button><button type="button" class="again" id="again">Play today’s five</button></div>
+    <p id="sent" role="status"></p><pre id="plain" hidden></pre>
+  </div>
+  <p class="lead" id="trouble" hidden>The balls didn’t arrive. Check your connection and load the page again.</p>
+  <noscript><p class="lead">This page needs JavaScript to deal the balls. <a href="/strategy.html">The strategy pages</a> don’t.</p></noscript>
+</div></section>
+<section class="band"><div class="wide two">
+  <div><h2>It’s in the game, too</h2><p>These are the same five balls the coach in Dinkopolis asks about today. There, they earn you gold stars toward prizes.</p><div class="do"><a class="button" href="/#early">Try it early</a></div></div>
+  <div><h2>Want to know why?</h2><p>The marks come from published coaching advice and counts from real matches. The strategy pages have pictures, drills and every source on them. Nobody named here has endorsed the game.</p><div class="do"><a class="button quiet" href="/strategy.html">Read up on it</a></div></div>
+</div></section>
+</main>
+<footer><div class="wide"><a class="name" href="/">Dinkopolis</a><nav aria-label="More"><a href="/today.html">Today’s Point</a><a href="/strategy.html">Strategy</a><a href="/#early">Try it early</a><a href="/gyms.html">For gyms</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="mailto:hello@dinkopolis.com">hello@dinkopolis.com</a></nav>
+<p>Dinkopolis is an independent game. It has nothing to do with any league, tour or paddle brand, and the gyms, players and pros you meet in it are made up.</p></div></footer>
+<script src="/today.js"></script>
+</body>
+</html>
