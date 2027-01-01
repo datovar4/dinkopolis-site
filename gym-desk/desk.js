@@ -13,13 +13,16 @@ at('enter').addEventListener('submit', async e => {
   e.preventDefault(); const typed = tidy(at('code').value), say = t => { at('said').textContent = t; }; if (!typed) { say('That isn’t a whole code. It has twelve letters and numbers, in three groups of four.'); at('code').focus(); return; } at('go').disabled = true; say('Looking…');
   try {
     const answer = await fetch('../make-your-gym/gyms.json', { cache: 'no-cache' }); if (!answer.ok) throw new Error(answer.status); const list = await answer.json(), gyms = list.gyms ?? [], mark = await trace(typed), mine = gyms.find(g => g.owner === mark);
-    if (!mine) say(gyms.some(g => g.member === mark) ? 'That’s a members’ code. It goes in the game, under Settings, Gym code.' : 'No gym has that code. Check it against the email it came in.'); else { const about = await unseal(mine.sealed, typed); service = list.service ?? ''; token = await pass(typed); locked = await lock(typed); await begin(mine.id, about?.name ?? 'Your gym'); say(''); at('code').value = ''; }
-  } catch (wrong) { console.error(wrong); say('The list of gyms didn’t load. Check your connection and try again.'); } at('go').disabled = false;
+    if (!mine) say(gyms.some(g => g.member === mark) ? 'That’s a members’ code. It goes in the game, under Settings, Gym code.' : 'No gym has that code. Check it against the newest email from us: it may have been changed.'); else { const about = await unseal(mine.sealed, typed); service = list.service ?? ''; token = await pass(typed); locked = await lock(typed, mine.was); await begin(mine.id, about?.name ?? 'Your gym'); say(''); at('code').value = ''; }
+  } catch (wrong) { console.error(wrong); say(wrong.why ?? 'The list of gyms didn’t load. Check your connection and try again.'); } at('go').disabled = false;
 });
 const shelf = id => 'dinkopolis.desk.' + id;
 async function begin(id, name) {
   let here = null, there = null; try { here = JSON.parse(localStorage.getItem(shelf(id))); if (here) here.gym = L.opened(JSON.stringify(here.gym), id); } catch { here = null; }
-  gym = L.empty(id, name); try { there = await call('GET'); there.gym = there.desk ? L.opened(await locked.open(there.desk), id) : null; } catch (wrong) { console.error(wrong); there = null; }
+  const shut = (wrong, why) => { gym = undefined; return Object.assign(wrong, { why }); };
+  gym = L.empty(id, name); try { there = await call('GET'); } catch (wrong) { console.error(wrong); if (wrong.status === 403) throw shut(wrong, 'That code is new, and it takes about 15 minutes before it opens the desk. Nothing is lost. Try again in a bit.'); there = null; }
+  // Never an empty desk in place of one that's there and didn't open.
+  if (there) try { there.gym = there.desk ? L.opened(await locked.open(there.desk), id) : null; } catch (wrong) { throw shut(wrong, 'The code is right, but what’s on this desk didn’t open. Nothing is lost. Write to hello@dinkopolis.com and we’ll sort it out.'); }
   // What's on the website counts, unless this browser has something that never got there.
   const isSame = !!here && !!there?.gym && same(here.gym, there.gym), isMine = here && !isSame && (!there || !here.isSaved || !there.gym); gym = isMine ? here.gym : there?.gym ?? gym; rev = isMine && !there ? here.rev : there?.rev ?? 0; isSaved = !isMine || here.isSaved && !!there?.gym; gym.name = name; undo = []; chosen = {}; tab = gym.ladders.some(l => l.places.length > 1) ? 'results' : 'people';
   at('front').hidden = true; at('desk').hidden = false; at('gym').textContent = name; show(); scrollTo(0, 0); state(there ? isSaved ? 'Saved' : '' : 'No connection. It’s kept in this browser.'); if (there?.gym && isMine && here.rev !== there.rev) which(there.gym, there.rev); else if (!isSaved) soon();
@@ -33,7 +36,7 @@ const same = (a, b) => JSON.stringify({ ...a, name: '' }) === JSON.stringify({ .
 const state = words => { at('kept').textContent = words; };
 async function call(method, what) {
   if (!service) throw new Error('no service'); const a = await fetch(`${service}/desk/${gym.gym}`, { method, headers: { authorization: 'Bearer ' + token, ...(what && { 'content-type': 'application/json' }) }, ...(what && { body: JSON.stringify(what) }), cache: 'no-store', referrerPolicy: 'no-referrer' });
-  const got = await a.json(); if (!a.ok && a.status !== 409) throw Object.assign(new Error(got.why), { why: got.why }); return { ...got, isClash: a.status === 409 };
+  const got = await a.json(); if (!a.ok && a.status !== 409) throw Object.assign(new Error(got.why), { why: got.why, status: a.status }); return { ...got, isClash: a.status === 409 };
 }
 /** One at a time, in order. Says what went wrong, or nothing. With a week, it's for the game as well, and what's here only becomes that if it got there. */
 function save(next, week) {
