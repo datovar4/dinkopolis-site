@@ -1,0 +1,23 @@
+{
+ "version": 1,
+ "made": "2027-01-01T17:10:17Z",
+ "service": "https://dinkopolis-gyms.n14f6877e098e.workers.dev",
+ "gyms": [
+  {
+   "id": "b935d757",
+   "open": false,
+   "owner": "ab29b4eb60c1c1210a2dfc9b9d390236ce4715ec17fc69f36a38804f5c4ac562",
+   "member": "54613334d9b8ae0479f6b905dfc87316051e26114115edf86e1fa5a0381149ae",
+   "sealed": "bq5W3BR3wxYYNN6BRbSRm3jkcSFeySBl3snpKqMSJ0sxVk2c/JJp5+d/RQlLTheyG1ZWvWHdBQ==",
+   "desk": "b5b83021fc5e4a52289c41f2b8a116732d60c32462c72781f0dbec83159ab42b"
+  },
+  {
+   "id": "92f0d25a",
+   "open": false,
+   "owner": "ee9463674c2fcb945d96f105ec464ea6401706ac0c7d914bed9082c5314960bc",
+   "member": "17b762429d4c754f1d0c166a13b9b5af58dff47ea648e9e6567d880b2379fafc",
+   "sealed": "fWfsTWQW3sMkX0meMLJJm8U97Dr8l2YnIBpn35i3bDighA8qpcKUR7H1hw//MIpconiD97s7T+96PnqQrUkdLcZL",
+   "desk": "fab2bf6837a12f0bcc1f5fcd24a64d49a1d67a93dc517be125b1ab7b826c7516"
+  }
+ ]
+}

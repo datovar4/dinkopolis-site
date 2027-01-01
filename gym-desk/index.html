@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self' https://dinkopolis-gyms.n14f6877e098e.workers.dev; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gym desk | Dinkopolis</title>
+<meta name="description" content="For gyms with a code from us: keep your ladders, your visitors and your tournaments, and put them in the game.">
+<meta name="theme-color" content="#ffdca6">
+<link rel="icon" href="/img/icon_64.png">
+<link rel="preload" href="/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="desk.css">
+<script type="module" src="desk.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header><div class="wide"><a class="name" href="/">Dinkopolis</a><nav aria-label="Site"><a href="/gyms.html">For gyms</a><a href="/support.html">Support</a></nav></div></header>
+<main id="main">
+<section class="band page gold" id="front"><div class="wide">
+  <h1>Your gym’s desk</h1>
+  <p class="lead">Who plays, who’s on the ladder, who came by and won, and every tournament you hold. Put it in the game whenever you like, and your gym remembers all of it.</p>
+  <form id="enter" novalidate>
+    <label for="code">Your gym’s code</label>
+    <div class="line"><input id="code" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="ABCD-EFGH-JKLM" aria-describedby="said"><button class="button" id="go">Open the desk</button></div>
+    <p id="said" role="status" aria-live="polite"></p>
+  </form>
+  <p class="small">It’s the same code that opens the gym builder. Your notes are locked with it, so only people who have the code can read them.</p>
+</div></section>
+<section id="desk" hidden>
+  <div class="top"><div class="wide"><h1 id="gym"></h1><p id="kept" role="status" aria-live="polite"></p><div class="keep"><button type="button" class="plain" id="copy">Save a copy</button><button type="button" class="plain" id="load">Open a copy</button><input id="file" type="file" accept=".json,application/json" hidden></div></div></div>
+  <nav class="tabs" aria-label="Desk"><div class="wide" id="tabs"></div></nav>
+  <div class="wide" id="page"></div>
+  <p id="told" role="status" aria-live="polite" hidden></p>
+</section>
+</main>
+</body>
+</html>
