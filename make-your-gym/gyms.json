@@ -1,7 +1,9 @@
 {
  "version": 1,
- "made": "2027-01-01T17:10:17Z",
+ "made": "2027-01-02T13:36:58Z",
  "service": "https://dinkopolis-gyms.n14f6877e098e.workers.dev",
+ "messages": "https://dinkopolis-messages.n14f6877e098e.workers.dev",
+ "ready": "9f3b30d93c20190aa39bc0e1a27f56e6a248a3cab39700fe79cdd83b1c271749",
  "gyms": [
   {
    "id": "b935d757",
